@@ -209,6 +209,13 @@
                 <div id="options-container" class="space-y-3 pt-2">
                     <!-- 選項按鈕由 JavaScript 動態生成 -->
                 </div>
+
+                <!-- 回上一題按鈕（第 1 題時自動隱藏） -->
+                <div id="back-btn-container" class="pt-4 border-t border-[#BFCCD4] hidden">
+                    <button onclick="goBackQuestion()" class="secondary-btn px-6 py-3 rounded-xl text-[#37434D] font-bold text-xs md:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i>回上一題
+                    </button>
+                </div>
             </section>
 
 
@@ -490,6 +497,7 @@
         };
         let userResultKey = null;
         let radarChartInstance = null;
+        let answerHistory = []; // 記錄每一題選了哪個學派，供「回上一題」使用
 
         /* ==========================================================================
            4. 測驗控制與渲染邏輯
@@ -499,6 +507,7 @@
             // 重置分數
             for (let s in schoolScores) schoolScores[s] = 0;
             currentQuestionIndex = 0;
+            answerHistory = [];
 
             document.getElementById('screen-home').classList.add('hidden');
             document.getElementById('screen-quiz').classList.remove('hidden');
@@ -535,11 +544,15 @@
                 `;
                 container.appendChild(btn);
             });
+
+            // 第 1 題沒有上一題，隱藏「回上一題」按鈕
+            document.getElementById('back-btn-container').classList.toggle('hidden', currentQuestionIndex === 0);
         }
 
         function chooseOption(schoolKey) {
             if (schoolScores.hasOwnProperty(schoolKey)) {
                 schoolScores[schoolKey] += 1;
+                answerHistory.push(schoolKey);
             }
 
             currentQuestionIndex++;
@@ -548,6 +561,15 @@
             } else {
                 calculateAndShowResult();
             }
+        }
+
+        // 回上一題：退回上一題並扣掉該題已計的分數
+        function goBackQuestion() {
+            if (currentQuestionIndex === 0 || answerHistory.length === 0) return;
+            const lastSchool = answerHistory.pop();
+            schoolScores[lastSchool] -= 1;
+            currentQuestionIndex--;
+            renderQuestion();
         }
 
         function calculateAndShowResult() {
@@ -571,9 +593,6 @@
             // 直接展示您提供的完整原圖
             const imgEl = document.getElementById('result-image');
             imgEl.src = res.image;
-
-            // 繪製莫蘭迪色系雷達圖
-            renderRadarChart();
         }
 
         // 下載結果圖片功能
