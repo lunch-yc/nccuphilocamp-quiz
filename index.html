@@ -143,7 +143,7 @@
 
     <!-- 頂部導覽 Header：通透玻璃列 + 左上角浮水印 + 右上角四色背景切換按鈕 -->
     <header class="w-full py-3 px-4 md:px-6 border-b border-white/50 bg-white/40 backdrop-blur-md flex justify-between items-center z-20">
-        <!-- 左上角浮水印圖片 -->
+        <!-- 左上角浮水印圖片 (心理-05.png) -->
         <div class="flex items-center">
             <img src="image/心理-05.png" alt="浮水印" class="h-8 md:h-11 w-auto object-contain select-none" />
         </div>
@@ -170,7 +170,7 @@
                  畫面 1：首頁 (Home View)
                  =================================================================== -->
             <section id="screen-home" class="morandi-panel p-6 md:p-12 text-center space-y-8 transition-all duration-500">
-                <!-- 大標題圖片 -->
+                <!-- 大標題圖片 (心理-06.png) -->
                 <div class="space-y-4 pt-2 flex flex-col items-center">
                     <img src="image/心理-06.png" alt="Eureka旅人見聞錄" class="w-full max-w-md md:max-w-lg h-auto mx-auto object-contain drop-shadow-sm select-none" />
                     <p class="text-base md:text-xl text-[#3A4046] font-serif tracking-widest font-semibold">
@@ -386,17 +386,17 @@
     <!-- JavaScript 邏輯引擎 -->
     <script>
         /* ==========================================================================
-           0. 背景主題切換引擎 (手機版 & 電腦版四色背景)
+           0. 背景主題切換引擎 (手機版 & 電腦版四色背景，已依實際副檔名更新)
            ========================================================================== */
         const backgroundThemes = {
             mobile: [
                 "image/心理_工作區域 1.png",
                 "image/心理-02.jpg",
-                "image/心理-03.png",
+                "image/心理-03.jpg",
                 "image/心理-04.jpg"
             ],
             desktop: [
-                "image/心理-07.png",
+                "image/心理-07.jpg",
                 "image/心理-08.jpg",
                 "image/心理-09.png",
                 "image/心理-10.jpg"
@@ -530,7 +530,7 @@
         ];
 
         /* ==========================================================================
-           2. 5 大學派結果定義
+           2. 5 大學派結果定義 (已依實際檔案種類更新為 .jpg)
            ========================================================================== */
         const schoolResults = {
             relativism: {
@@ -538,35 +538,35 @@
                 cardId: "intro-card-relativism",
                 title: "變色龍",
                 schoolName: "道德文化相對主義",
-                image: "image/變色龍.png"
+                image: "image/變色龍.jpg"
             },
             utilitarianism: {
                 key: "utilitarianism",
                 cardId: "intro-card-utilitarianism",
                 title: "天平",
                 schoolName: "效益主義",
-                image: "image/天平.png"
+                image: "image/天平.jpg"
             },
             deontology: {
                 key: "deontology",
                 cardId: "intro-card-deontology",
                 title: "北極星",
                 schoolName: "義務論",
-                image: "image/北極星.png"
+                image: "image/北極星.jpg"
             },
             levinas: {
                 key: "levinas",
                 cardId: "intro-card-levinas",
                 title: "斷首的螳螂",
                 schoolName: "列維納斯",
-                image: "image/斷首的螳螂.png"
+                image: "image/斷首的螳螂.jpg"
             },
             virtue: {
                 key: "virtue",
                 cardId: "intro-card-virtue",
                 title: "稻",
                 schoolName: "德性倫理學",
-                image: "image/稻.png"
+                image: "image/稻.jpg"
             }
         };
 
@@ -679,7 +679,7 @@
             const res = schoolResults[userResultKey];
             const link = document.createElement('a');
             link.href = res.image;
-            link.download = `${res.title}_${res.schoolName}_測驗結果.png`;
+            link.download = `${res.title}_${res.schoolName}_測驗結果.jpg`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
