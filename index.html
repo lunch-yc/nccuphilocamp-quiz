@@ -21,7 +21,7 @@
     <style>
         :root {
             /* 高通透中性毛玻璃色票 (High-Transparency Neutral Glassmorphism) */
-            --glass-bg: rgba(255, 255, 255, 0.32);
+            --glass-bg: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.5);
             
             --neutral-text-dark: #1A1E22;
@@ -134,7 +134,7 @@
 <body class="flex flex-col min-h-screen relative selection:bg-black/20 selection:text-[#1A1E22]">
 
     <!-- 頂部導覽 Header：高通透玻璃列 + 放大 200% 左上角浮水印 + 右上角四色背景切換按鈕 -->
-    <header class="w-full py-2.5 px-4 md:px-6 border-b border-white/35 bg-white/25 backdrop-blur-md flex justify-between items-center z-20">
+    <header class="w-full py-2.5 px-4 md:px-6 flex justify-between items-center z-20">
         <!-- 左上角浮水印圖片 (心理-05.png，已放大 200%：h-16 md:h-[88px]) -->
         <div class="flex items-center">
             <img src="image/心理-05.png" alt="浮水印" class="h-16 md:h-[88px] w-auto object-contain select-none" />
