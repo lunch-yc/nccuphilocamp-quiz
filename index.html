@@ -20,16 +20,16 @@
 
     <style>
         :root {
-            /* 莫蘭迪主色票 (Morandi Colours) */
-            --morandi-1: #D6DDD9; /* 柔和淺綠灰 */
-            --morandi-2: #BFCCD4; /* 冰川淺藍灰 */
-            --morandi-3: #9FB5C3; /* 柔霧藍灰 */
-            --morandi-4: #8A9DA8; /* 中度板岩灰 */
-            --morandi-5: #6D7B86; /* 深莫蘭迪藍灰 */
+            /* 中性通透毛玻璃色票 (Neutral Glassmorphism) */
+            --glass-bg: rgba(255, 255, 255, 0.58);
+            --glass-bg-card: rgba(255, 255, 255, 0.52);
+            --glass-bg-card-hover: rgba(255, 255, 255, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.65);
+            --glass-border-subtle: rgba(31, 36, 40, 0.12);
             
-            --morandi-text-dark: #37434D;
-            --morandi-text-muted: #5C6A75;
-            --morandi-bg-gradient: linear-gradient(135deg, #F5F7F8 0%, #EDF1F3 40%, #E2E8EC 75%, #D6DDD9 100%);
+            --neutral-text-dark: #1F2428;
+            --neutral-text-muted: #4B5259;
+            --neutral-accent: #2C3136;
 
             --font-serif: 'Noto Serif TC', serif;
             --font-sans: 'Noto Sans TC', sans-serif;
@@ -38,91 +38,127 @@
 
         body {
             font-family: var(--font-serif);
-            background: var(--morandi-bg-gradient);
+            background-color: #E8E8E8;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
             background-attachment: fixed;
-            color: var(--morandi-text-dark);
+            color: var(--neutral-text-dark);
             min-height: 100vh;
             overflow-x: hidden;
+            transition: background-image 0.45s ease-in-out;
         }
 
-        /* 莫蘭迪高質感玻璃霧面面板 */
+        /* 通透中性毛玻璃面板 */
         .morandi-panel {
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid var(--morandi-3);
-            box-shadow: 0 15px 35px rgba(109, 123, 134, 0.14), inset 0 0 25px rgba(214, 221, 217, 0.5);
-            backdrop-filter: blur(14px);
-            border-radius: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 22px;
         }
 
-        /* 莫蘭迪深階漸層標題 */
+        /* 中性深炭灰漸層標題 */
         .morandi-title-text {
-            background: linear-gradient(135deg, #4A5761 0%, #6D7B86 50%, #8A9DA8 100%);
+            background: linear-gradient(135deg, #181B1E 0%, #3A4046 55%, #5A626A 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* 核心決擇高亮顯示框 ( / / 區塊) */
+        /* 核心抉擇高亮顯示框 (通透白霧區塊) */
         .highlight-decision-box {
-            background: rgba(159, 181, 195, 0.15);
-            border-left: 4px solid var(--morandi-5);
-            border-right: 1px solid var(--morandi-2);
-            border-top: 1px solid rgba(191, 204, 212, 0.4);
-            border-bottom: 1px solid rgba(191, 204, 212, 0.4);
-            box-shadow: 0 4px 15px rgba(109, 123, 134, 0.08);
+            background: rgba(255, 255, 255, 0.48);
+            border-left: 4px solid rgba(31, 36, 40, 0.65);
+            border-right: 1px solid rgba(255, 255, 255, 0.55);
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
         }
 
-        /* 自訂莫蘭迪風格按鈕 */
+        /* 自訂中性霧面主按鈕 */
         .steampunk-btn {
-            background: linear-gradient(135deg, #6D7B86 0%, #8A9DA8 100%);
-            border: 1px solid #8A9DA8;
-            box-shadow: 0 4px 15px rgba(109, 123, 134, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            background: rgba(34, 38, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             color: #FFFFFF;
         }
         .steampunk-btn:hover {
             transform: translateY(-2px);
-            background: linear-gradient(135deg, #5A6873 0%, #788B96 100%);
-            box-shadow: 0 6px 22px rgba(109, 123, 134, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-            filter: brightness(1.05);
+            background: rgba(20, 23, 26, 0.94);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
+        /* 次要半透明玻璃按鈕 */
         .secondary-btn {
-            background: rgba(191, 204, 212, 0.3);
-            border: 1px solid var(--morandi-4);
-            color: var(--morandi-text-dark);
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(31, 36, 40, 0.2);
+            color: var(--neutral-text-dark);
+            backdrop-filter: blur(8px);
             transition: all 0.2s ease;
         }
         .secondary-btn:hover {
-            background: rgba(159, 181, 195, 0.45);
-            border-color: var(--morandi-5);
+            background: rgba(255, 255, 255, 0.78);
+            border-color: rgba(31, 36, 40, 0.45);
             transform: translateY(-1px);
         }
 
-        /* 旋轉齒輪微特效 */
-        @keyframes gearSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        /* 背景顏色選擇圓圈按鈕樣式 */
+        .bg-swatch-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
         }
-        .spin-gear {
-            animation: gearSpin 24s linear infinite;
+        @media (min-width: 768px) {
+            .bg-swatch-btn {
+                width: 32px;
+                height: 32px;
+            }
+        }
+        .bg-swatch-btn:hover {
+            transform: scale(1.12);
+        }
+        .bg-swatch-btn.active {
+            border-color: #1F2428;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 10px rgba(0, 0, 0, 0.3);
         }
 
-        /* 捲軸莫蘭迪風格客製化 */
+        /* 捲軸中性半透明客製化 */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #EDF1F3; }
-        ::-webkit-scrollbar-thumb { background: #9FB5C3; border-radius: 3px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.25); }
+        ::-webkit-scrollbar-thumb { background: rgba(31, 36, 40, 0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(31, 36, 40, 0.5); }
     </style>
 </head>
-<body class="flex flex-col min-h-screen relative selection:bg-[#9FB5C3] selection:text-[#37434D]">
+<body class="flex flex-col min-h-screen relative selection:bg-black/20 selection:text-[#1F2428]">
 
-    <!-- 頂部導覽 Header (純淨莫蘭迪排版，無 Logo 圖片) -->
-    <header class="w-full py-4 px-6 border-b border-[#BFCCD4]/60 bg-white/60 backdrop-blur-md flex justify-between items-center z-20">
-        <div class="flex items-center gap-3">
-            <i class="fa-solid fa-compass text-[#6D7B86] text-xl spin-gear"></i>
-            <span class="tracking-widest font-bold text-xs md:text-sm text-[#6D7B86] font-mono">NCCU PHILOSOPHY CAMP</span>
+    <!-- 頂部導覽 Header：通透玻璃列 + 左上角浮水印 + 右上角四色背景切換按鈕 -->
+    <header class="w-full py-3 px-4 md:px-6 border-b border-white/50 bg-white/40 backdrop-blur-md flex justify-between items-center z-20">
+        <!-- 左上角浮水印圖片 -->
+        <div class="flex items-center">
+            <img src="image/心理-05.png" alt="浮水印" class="h-8 md:h-11 w-auto object-contain select-none" />
         </div>
-        <div class="text-xs text-[#6D7B86] tracking-wider font-serif hidden md:block">
-            旅人見聞錄 ── 照見你的倫理原型
+
+        <!-- 右側：副標與四色圓形背景選擇按鈕 -->
+        <div class="flex items-center gap-3 md:gap-5">
+            <div class="text-xs text-[#3A4046] tracking-wider font-serif hidden lg:block">
+                旅人見聞錄 ── 照見你的倫理原型
+            </div>
+            <div id="bg-selector" class="flex items-center gap-2 md:gap-2.5 bg-white/50 px-2.5 py-1.5 rounded-full border border-white/70 shadow-sm backdrop-blur-md" role="group" aria-label="背景主題顏色選擇">
+                <button type="button" onclick="selectBackgroundTheme(0)" class="bg-swatch-btn active" data-bg-index="0" title="背景主題 1" aria-label="背景主題 1"></button>
+                <button type="button" onclick="selectBackgroundTheme(1)" class="bg-swatch-btn" data-bg-index="1" title="背景主題 2" aria-label="背景主題 2"></button>
+                <button type="button" onclick="selectBackgroundTheme(2)" class="bg-swatch-btn" data-bg-index="2" title="背景主題 3" aria-label="背景主題 3"></button>
+                <button type="button" onclick="selectBackgroundTheme(3)" class="bg-swatch-btn" data-bg-index="3" title="背景主題 4" aria-label="背景主題 4"></button>
+            </div>
         </div>
     </header>
 
@@ -134,31 +170,29 @@
                  畫面 1：首頁 (Home View)
                  =================================================================== -->
             <section id="screen-home" class="morandi-panel p-6 md:p-12 text-center space-y-8 transition-all duration-500">
-                <!-- 大標題 (無頂部圖片) -->
-                <div class="space-y-4 pt-4">
-                    <h1 class="text-3xl md:text-5xl font-black tracking-widest morandi-title-text leading-tight">
-                        Eureka旅人見聞錄
-                    </h1>
-                    <p class="text-base md:text-xl text-[#6D7B86] font-serif tracking-widest font-semibold">
+                <!-- 大標題圖片 -->
+                <div class="space-y-4 pt-2 flex flex-col items-center">
+                    <img src="image/心理-06.png" alt="Eureka旅人見聞錄" class="w-full max-w-md md:max-w-lg h-auto mx-auto object-contain drop-shadow-sm select-none" />
+                    <p class="text-base md:text-xl text-[#3A4046] font-serif tracking-widest font-semibold">
                         照見你的倫理原型
                     </p>
                 </div>
 
-                <!-- 莫蘭迪分割線 -->
-                <div class="flex items-center justify-center gap-4 my-4 opacity-70">
-                    <div class="h-[1px] w-16 md:w-32 bg-gradient-to-r from-transparent to-[#8A9DA8]"></div>
-                    <i class="fa-solid fa-circle-dot text-xs text-[#8A9DA8]"></i>
-                    <div class="h-[1px] w-16 md:w-32 bg-gradient-to-l from-transparent to-[#8A9DA8]"></div>
+                <!-- 中性微透明分割線 -->
+                <div class="flex items-center justify-center gap-4 my-4 opacity-60">
+                    <div class="h-[1px] w-16 md:w-32 bg-gradient-to-r from-transparent to-[#3A4046]"></div>
+                    <i class="fa-solid fa-circle-dot text-xs text-[#3A4046]"></i>
+                    <div class="h-[1px] w-16 md:w-32 bg-gradient-to-l from-transparent to-[#3A4046]"></div>
                 </div>
 
                 <!-- 前言引言 -->
-                <p class="text-sm md:text-base text-[#37434D] leading-relaxed max-w-2xl mx-auto text-justify md:text-center px-2 font-normal">
+                <p class="text-sm md:text-base text-[#1F2428] leading-relaxed max-w-2xl mx-auto text-justify md:text-center px-2 font-normal">
                     這是一個最繁華的時代，也是最迷離的時代。歷史的浪潮於此掀起，強盛的國度隨著舊王駕崩陷入了渦流，信仰者、啟蒙家、革命人鼎立，你的選擇將錨定你的命運。來吧，你欲追隨誰？在這盤賭局中該如何下注？
                 </p>
 
                 <!-- 提示 -->
-                <div class="p-3.5 rounded-xl bg-[#BFCCD4]/30 border border-[#9FB5C3] text-xs text-[#5C6A75] max-w-md mx-auto flex items-center justify-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-sparkles text-[#6D7B86]"></i>
+                <div class="p-3.5 rounded-xl bg-white/45 border border-white/70 text-xs text-[#3A4046] max-w-md mx-auto flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-sparkles text-[#2C3136]"></i>
                     <span>請認真思考每個問題，並選出最符合你內心的回應。</span>
                 </div>
 
@@ -177,29 +211,29 @@
                  =================================================================== -->
             <section id="screen-quiz" class="morandi-panel p-6 md:p-10 space-y-6 hidden transition-all duration-500">
                 <!-- 進度條與題號 -->
-                <div class="space-y-2 border-b border-[#BFCCD4] pb-4">
+                <div class="space-y-2 border-b border-black/10 pb-4">
                     <div class="flex justify-between items-center text-xs tracking-wider">
-                        <span id="quiz-progress-text" class="text-[#6D7B86] font-mono font-bold">問題 01 / 07</span>
-                        <span id="quiz-progress-percent" class="text-[#8A9DA8] font-mono">14.3%</span>
+                        <span id="quiz-progress-text" class="text-[#1F2428] font-mono font-bold">問題 01 / 07</span>
+                        <span id="quiz-progress-percent" class="text-[#4B5259] font-mono">14.3%</span>
                     </div>
-                    <div class="w-full h-2.5 bg-[#D6DDD9]/60 rounded-full overflow-hidden border border-[#BFCCD4]">
-                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#BFCCD4] via-[#9FB5C3] to-[#6D7B86] transition-all duration-300 w-1/7"></div>
+                    <div class="w-full h-2.5 bg-white/50 rounded-full overflow-hidden border border-white/70">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#8C939A] via-[#4B5259] to-[#1F2428] transition-all duration-300 w-1/7"></div>
                     </div>
                 </div>
 
                 <!-- 題目內容 -->
                 <div class="space-y-4">
-                    <p id="question-context" class="text-sm md:text-base text-[#37434D] leading-relaxed text-justify">
+                    <p id="question-context" class="text-sm md:text-base text-[#1F2428] leading-relaxed text-justify">
                         <!-- 情境故事 -->
                     </p>
 
-                    <!-- 核心抉擇高亮區塊 (/ / 文字) -->
+                    <!-- 核心抉擇高亮區塊 -->
                     <div class="highlight-decision-box p-4 md:p-5 rounded-xl space-y-1">
-                        <div class="text-xs text-[#6D7B86] font-bold flex items-center gap-2 mb-1">
+                        <div class="text-xs text-[#4B5259] font-bold flex items-center gap-2 mb-1">
                             <i class="fa-solid fa-circle-nodes"></i>
                             <span>核心抉擇思辨：</span>
                         </div>
-                        <p id="question-highlight" class="text-sm md:text-base text-[#2C363E] font-bold leading-relaxed">
+                        <p id="question-highlight" class="text-sm md:text-base text-[#14171A] font-bold leading-relaxed">
                             <!-- 高亮決擇文字 -->
                         </p>
                     </div>
@@ -211,8 +245,8 @@
                 </div>
 
                 <!-- 回上一題按鈕（第 1 題時自動隱藏） -->
-                <div id="back-btn-container" class="pt-4 border-t border-[#BFCCD4] hidden">
-                    <button onclick="goBackQuestion()" class="secondary-btn px-6 py-3 rounded-xl text-[#37434D] font-bold text-xs md:text-sm flex items-center gap-2">
+                <div id="back-btn-container" class="pt-4 border-t border-black/10 hidden">
+                    <button onclick="goBackQuestion()" class="secondary-btn px-6 py-3 rounded-xl text-[#1F2428] font-bold text-xs md:text-sm flex items-center gap-2">
                         <i class="fa-solid fa-arrow-left"></i>回上一題
                     </button>
                 </div>
@@ -226,22 +260,20 @@
                 <!-- 結果標頭提示 -->
                 <div class="text-center space-y-2">
                     <h2 class="text-2xl md:text-3xl font-black morandi-title-text">你的哲學靈魂測驗結果</h2>
-                    <p class="text-xs md:text-sm text-[#6D7B86]">長按圖片即可下載儲存結果圖卡</p>
+                    <p class="text-xs md:text-sm text-[#4B5259]">長按圖片即可下載儲存結果圖卡</p>
                 </div>
 
                 <!-- 直接完整呈現您提供的結果圖片 -->
-                <div class="max-w-sm mx-auto shadow-2xl rounded-2xl overflow-hidden border-2 border-[#8A9DA8]/40 bg-[#1C2227] relative group">
+                <div class="max-w-sm mx-auto shadow-2xl rounded-2xl overflow-hidden border-2 border-white/60 bg-[#1C2227] relative group">
                     <img id="result-image" src="" alt="哲學結果圖卡" class="w-full h-auto block rounded-2xl transition-transform duration-300 group-hover:scale-[1.01]" />
                 </div>
-
-            
 
                 <!-- 底部動作按鈕區 -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-2">
                     <button onclick="showIntroPage()" class="steampunk-btn flex-1 py-3.5 rounded-xl text-white font-bold text-sm md:text-base flex items-center justify-center gap-2">
                         <i class="fa-solid fa-book-open"></i>詳細結果介紹
                     </button>
-                    <button onclick="restartQuiz()" class="secondary-btn flex-1 py-3.5 rounded-xl text-[#37434D] font-bold text-sm md:text-base flex items-center justify-center gap-2">
+                    <button onclick="restartQuiz()" class="secondary-btn flex-1 py-3.5 rounded-xl text-[#1F2428] font-bold text-sm md:text-base flex items-center justify-center gap-2">
                         <i class="fa-solid fa-rotate-right"></i>重新測驗
                     </button>
                 </div>
@@ -253,93 +285,93 @@
                  =================================================================== -->
             <section id="screen-intro" class="morandi-panel p-6 md:p-10 space-y-8 hidden transition-all duration-500">
                 <!-- 介紹頁 Header -->
-                <div class="text-center space-y-2 border-b border-[#BFCCD4] pb-5">
+                <div class="text-center space-y-2 border-b border-black/10 pb-5">
                     <h2 class="text-2xl md:text-3xl font-bold morandi-title-text flex items-center justify-center gap-3">
                         結果與倫理學學派深度解析
                     </h2>
-                    <p class="text-xs md:text-sm text-[#6D7B86]">探尋思辨的起源與道德法則的核心</p>
+                    <p class="text-xs md:text-sm text-[#4B5259]">探尋思辨的起源與道德法則的核心</p>
                 </div>
 
                 <!-- 5 大學派完整介紹列表 -->
                 <div class="space-y-6 max-h-[60vh] overflow-y-auto pr-2">
 
                     <!-- 1. 德性倫理學 -->
-                    <div id="intro-card-virtue" class="p-5 rounded-xl bg-white/70 border border-[#BFCCD4] space-y-3 transition-all">
-                        <div class="flex justify-between items-center border-b border-[#BFCCD4] pb-2">
-                            <h3 class="text-lg font-bold text-[#6D7B86] flex items-center gap-2">
+                    <div id="intro-card-virtue" class="p-5 rounded-xl bg-white/55 border border-white/70 space-y-3 transition-all">
+                        <div class="flex justify-between items-center border-b border-black/10 pb-2">
+                            <h3 class="text-lg font-bold text-[#1F2428] flex items-center gap-2">
                                稻 ── 德性倫理學
                             </h3>
-                            <span class="user-result-badge hidden text-xs bg-[#6D7B86] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
+                            <span class="user-result-badge hidden text-xs bg-[#2C3136] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
                         </div>
-                        <p class="text-xs md:text-sm text-[#37434D] leading-relaxed text-justify">
+                        <div class="text-xs md:text-sm text-[#262B30] leading-relaxed text-justify space-y-2">
                              <p>德性倫理學認為正確的行為，就是有德之人會做出的行為。它關心的不是行為結果，而是「我該成為什麼樣的人」。一個行為是否道德不是從後果來判斷，而是從行為之人內心的德性來判斷。古希臘哲學家亞里士多德提出，人生的最終目的是繁榮的人生狀態（eudaimonia），也就是人之為人應該成為的樣子。</p>
-                             <p>亞里士多德認為人類的「理性」是我們獨有的特性，使我們與其他事物、動物不同的特質，並且是我們身為人類的「功能」。從亞里士多德的功能論證出發，他認為我們必須實踐我們的功能來獲得一個良好人生。所以透過實踐理性，我們找到過與不及之間的中庸之道，並不斷實踐德性，成為一個有德之人。德性並非天生，而是在一次次實踐中養成習慣，並向有德之人學習，問自己「有德之人會如何做」來判斷事物的對錯，最後獲得一個從內心出發的穩定狀態。德性倫理學注重品格，目標就是成為有德之人，透過理性智慧去實踐道德，並活出一個長期幸福的繁榮人生。
-
-                        </p>
+                             <p>亞里士多德認為人類的「理性」是我們獨有的特性，使我們與其他事物、動物不同的特質，並且是我們身為人類的「功能」。從亞里士多德的功能論證出發，他認為我們必須實踐我們的功能來獲得一個良好人生。所以透過實踐理性，我們找到過與不及之間的中庸之道，並不斷實踐德性，成為一個有德之人。德性並非天生，而是在一次次實踐中養成習慣，並向有德之人學習，問自己「有德之人會如何做」來判斷事物的對錯，最後獲得一個從內心出發的穩定狀態。德性倫理學注重品格，目標就是成為有德之人，透過理性智慧去實踐道德，並活出一個長期幸福的繁榮人生。</p>
+                        </div>
                     </div>
 
                     <!-- 2. 效益主義 -->
-                    <div id="intro-card-utilitarianism" class="p-5 rounded-xl bg-white/70 border border-[#BFCCD4] space-y-3 transition-all">
-                        <div class="flex justify-between items-center border-b border-[#BFCCD4] pb-2">
-                            <h3 class="text-lg font-bold text-[#6D7B86] flex items-center gap-2">
+                    <div id="intro-card-utilitarianism" class="p-5 rounded-xl bg-white/55 border border-white/70 space-y-3 transition-all">
+                        <div class="flex justify-between items-center border-b border-black/10 pb-2">
+                            <h3 class="text-lg font-bold text-[#1F2428] flex items-center gap-2">
                                天平 ── 效益主義
                             </h3>
-                            <span class="user-result-badge hidden text-xs bg-[#6D7B86] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
+                            <span class="user-result-badge hidden text-xs bg-[#2C3136] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
                         </div>
-                        <p class="text-xs md:text-sm text-[#37434D] leading-relaxed text-justify">
+                        <p class="text-xs md:text-sm text-[#262B30] leading-relaxed text-justify">
                             效益主義是一種倫理學理論，認為正確的行為就是對大多數人最快樂的行為。1870年，英國哲學家邊沁出版了《道德與立法原理導輪》，在書中他致力於建立一種萬全法(Pannomion)的全面的法律體系，能夠像是用科學方法的方式去衡量各種社會現象。而他將這套標準稱為功利原理。「功利」英文utitily，也大致可以翻譯成「效益」，所以又稱效益主義，我們大致可以將效益主義理解為「最大多數人的幸福原則」。邊沁的效益主義隱含幾個前提：（一）任何的快樂計算都是針對一個共同體而言的，效益主義傾向選擇使整個共同體更幸福的行動。（二）「等價原則」，邊沁說過一句話「每個人的幸福值都是1」，每個人的價值平等，不分貴賤。（三）快樂是可以進行加減計算的，所以效益主義將事情看得很單純。邊沁發明了一種快樂計算器，透過計算器計算每個行為致使的快樂值，計算的標準包括：持久性、純度等等。所以可以說效益主義是一套簡潔有力的學說，跟隨人類趨利避害的本性，同時帶有快樂主義的色彩，大致的原則就是選擇讓大多數人快樂和幸福的行為。
+                        </p>
                     </div>
 
                     <!-- 3. 義務論 -->
-                    <div id="intro-card-deontology" class="p-5 rounded-xl bg-white/70 border border-[#BFCCD4] space-y-3 transition-all">
-                        <div class="flex justify-between items-center border-b border-[#BFCCD4] pb-2">
-                            <h3 class="text-lg font-bold text-[#6D7B86] flex items-center gap-2">
+                    <div id="intro-card-deontology" class="p-5 rounded-xl bg-white/55 border border-white/70 space-y-3 transition-all">
+                        <div class="flex justify-between items-center border-b border-black/10 pb-2">
+                            <h3 class="text-lg font-bold text-[#1F2428] flex items-center gap-2">
                               北極星 ── 義務論
                             </h3>
-                            <span class="user-result-badge hidden text-xs bg-[#6D7B86] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
+                            <span class="user-result-badge hidden text-xs bg-[#2C3136] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
                         </div>
-                        <p class="text-xs md:text-sm text-[#37434D] leading-relaxed text-justify">
+                        <p class="text-xs md:text-sm text-[#262B30] leading-relaxed text-justify">
                             義務論是以道德原則（moral principle）作為核心，加以規定一個道德主體「應該」做出的「正當」的行為，而不是以滿足某些「價值（good）」為行動目標。最常提到的義務論，是康德提出的義務論，其核心概念是定言令式，指無條件的道德命令，分別有以下三種形式：（一）普遍化律則公式，要求行動的原則能夠被普遍接受而不矛盾；（二）人性公式，要求將人類視為目的本身，而不僅僅是達成目的的手段；（三）目的王國公式，要求行動的原則能在理性自律的群體中成為普遍法則。值得注意的是，康德義務論中，有分成完全義務（Perfect duties）和不完全義務（Imperfect duties），前者是指無條件必須遵守的道德義務，後者則是指可根據情境或能力選擇履行的道德義務，例如行善或助人。換句話說，在康德的義務論下，我們不必為了符合道德法則，做超過我們能力的事，重點在於我們仍有自由去選擇要不要做。
                         </p>
                     </div>
 
                     <!-- 4. 列維納斯 -->
-                    <div id="intro-card-levinas" class="p-5 rounded-xl bg-white/70 border border-[#BFCCD4] space-y-3 transition-all">
-                        <div class="flex justify-between items-center border-b border-[#BFCCD4] pb-2">
-                            <h3 class="text-lg font-bold text-[#6D7B86] flex items-center gap-2">
+                    <div id="intro-card-levinas" class="p-5 rounded-xl bg-white/55 border border-white/70 space-y-3 transition-all">
+                        <div class="flex justify-between items-center border-b border-black/10 pb-2">
+                            <h3 class="text-lg font-bold text-[#1F2428] flex items-center gap-2">
                                斷首的螳螂 ── 列維納斯
                             </h3>
-                            <span class="user-result-badge hidden text-xs bg-[#6D7B86] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
+                            <span class="user-result-badge hidden text-xs bg-[#2C3136] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
                         </div>
-                        <div class="text-xs md:text-sm text-[#37434D] leading-relaxed text-justify space-y-2">
+                        <div class="text-xs md:text-sm text-[#262B30] leading-relaxed text-justify space-y-2">
                             <p>必須承認，這份測驗將列維納斯（Emmanuel Levinas, 1906–1995）的倫理學當作一個選項，對其思想有不少的簡化與壓縮，甚至可能有所曲解。理由是列氏倫理學本就和義務論、效益主義等傳統的規範倫理學有根本上的差異。不過，若放在一個極廣泛的倫理學框架下，列維納斯仍然可以作為一個可能的選項呈現，一個較為曖昧，卻具某種魅力的答案。</p>
                             <p>如上述所言，列氏倫理學相較傳統的規範倫理學的根本差異在於：後者的目標是提供行為對錯的判準，解釋什麼是對（善）、什麼是錯（惡），而且這些判準應具有普遍、一般、不偏私的特性。然而，列維納斯對倫理學的理解始於對傳統存有學的批判，他拒絕只將倫理學視為哲學的一門分支，而是視之為第一哲學，著重在存有活動中自我與他者的交會，以及相應產生的倫理關係之分析，正如他自己所言：「我的任務不是去建構倫理學；我只是要找出它的意義」。</p>
                             <p>「責任」一詞代表主體是作為一個「要對什麼負責的」主體。對列維納斯而言，主體並不是主動地去感知、獨我地掌握外在的世界，而是被動地被他者所觸動，接著開始活動。這種觸動不僅是對主體感受性的侵襲，還是一種要求回應的呼喚。因此，回應他者的責任先於我的自由，是一份極度不對稱且強加於我的責任。當主體承認自身面對他者時展現的脆弱，接受自己總是不斷地朝向他者，並主動地承擔責任時，就能在回應中形塑自身的獨特性，也在其中揭露「善」的意義。</p>
                             <p>舉個例子，當我們說一個態度好、服務佳、笑容滿面的服務生是好的服務生（反之，則是壞的服務生）時，這不代表他喜愛這份工作或熱愛服務他人。而是這位服務生，首先得承認：不管是基於什麼原因，他現在就是得待在餐廳這個場域裡，暴露在陌生的客人中，不斷地回應他們的要求、滿足他們的慾望。「顧客就是上帝」這句口號很精闢，它描寫了在這種不對等的關係中，不管客人再怎麼難伺候，他還是得繼續服務。雖然他大可選擇擺爛、敷衍了事，卻也可以打起精神，盡其所能地為客人創造最佳的服務體驗。若他選擇後者，即便仍無法擺脫自身「作為服務生」的被動、暴露跟脆弱，但也唯有如此，他才有可能在服務中成就「他是一個好的服務生」的創造性與獨特性。</p>
-
                         </div>
                     </div>
 
                     <!-- 5. 道德文化相對主義 -->
-                    <div id="intro-card-relativism" class="p-5 rounded-xl bg-white/70 border border-[#BFCCD4] space-y-3 transition-all">
-                        <div class="flex justify-between items-center border-b border-[#BFCCD4] pb-2">
-                            <h3 class="text-lg font-bold text-[#6D7B86] flex items-center gap-2">
+                    <div id="intro-card-relativism" class="p-5 rounded-xl bg-white/55 border border-white/70 space-y-3 transition-all">
+                        <div class="flex justify-between items-center border-b border-black/10 pb-2">
+                            <h3 class="text-lg font-bold text-[#1F2428] flex items-center gap-2">
                                變色龍 ── 道德文化相對主義
                             </h3>
-                            <span class="user-result-badge hidden text-xs bg-[#6D7B86] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
+                            <span class="user-result-badge hidden text-xs bg-[#2C3136] text-white font-bold px-2.5 py-0.5 rounded-full">★ 您的測驗結果</span>
                         </div>
-                        <p class="text-xs md:text-sm text-[#37434D] leading-relaxed text-justify">
+                        <div class="text-xs md:text-sm text-[#262B30] leading-relaxed text-justify space-y-2">
                            <p>道德相對主義（moral relativism ）主張：道德判斷的真假或正當性並非絕對、普世，而是相對於特定的文化、社會、歷史時期，甚至個人觀點。換言之，不存在一套適用於所有人的客觀道德標準，「對」與「錯」取決於人們所處的框架。大致上可區分為兩種形式：描述性相對主義與規範性相對主義。前者僅再指出個社會的道德信念確實存在差異，後者進一步主張，我們沒有理由認定某一套道德高於另一套，甚至也不應以自身標準評判他人。</p> 
                            <p>相對主義的萌芽可追溯至古希臘。智者學派的普羅塔哥拉斯（Protagoras ）提出「人是萬物的尺度」，認為真理與價值取決於人的判斷。希羅多德（Herodotus）也曾記載不同民族對喪葬習俗的看法各異，皆認為自己的習俗最好。</p> 
                            <p>而現代意義上的道德相對主義，則由人類學家Franz Boas和Ruth Benedict等人倡導的「文化相對論」為主軸，反對當時西方以進化論式的優劣眼光看待異文化。更進一步來說，哲學家Gilbert Harman 認為，道德在根本意義上是人們之間隱含協議的產物。</p> 
                            <p>這股思潮的湧現，一方面是對於殖民主義與種族中心主義的反省，而另一方面則是人類學藉由田野調查所揭示出的文化多樣性，都促使人們質疑單一道德標準的正當性基礎。而試圖倡導寬容與對異文化的尊重。</p> 
+                        </div>
                     </div>
 
                 </div>
 
                 <!-- 導覽雙按鈕 (左: 回上頁, 右: 重新測驗) -->
-                <div class="flex justify-between items-center gap-4 pt-4 border-t border-[#BFCCD4]">
-                    <button onclick="backToResult()" class="secondary-btn px-6 py-3 rounded-xl text-[#37434D] font-bold text-xs md:text-sm flex items-center gap-2">
+                <div class="flex justify-between items-center gap-4 pt-4 border-t border-black/10">
+                    <button onclick="backToResult()" class="secondary-btn px-6 py-3 rounded-xl text-[#1F2428] font-bold text-xs md:text-sm flex items-center gap-2">
                         <i class="fa-solid fa-arrow-left"></i>回上頁
                     </button>
                     <button onclick="restartQuiz()" class="steampunk-btn px-6 py-3 rounded-xl text-white font-bold text-xs md:text-sm flex items-center gap-2">
@@ -353,6 +385,60 @@
 
     <!-- JavaScript 邏輯引擎 -->
     <script>
+        /* ==========================================================================
+           0. 背景主題切換引擎 (手機版 & 電腦版四色背景)
+           ========================================================================== */
+        const backgroundThemes = {
+            mobile: [
+                "image/心理_工作區域 1.png",
+                "image/心理-02.jpg",
+                "image/心理-03.png",
+                "image/心理-04.jpg"
+            ],
+            desktop: [
+                "image/心理-07.png",
+                "image/心理-08.jpg",
+                "image/心理-09.png",
+                "image/心理-10.jpg"
+            ]
+        };
+
+        let currentBgIndex = 0;
+
+        function isMobileViewport() {
+            return window.innerWidth < 768;
+        }
+
+        function applyBackgroundTheme() {
+            const deviceKey = isMobileViewport() ? "mobile" : "desktop";
+            const themeList = backgroundThemes[deviceKey];
+            const selectedBg = themeList[currentBgIndex];
+
+            // 套用至 body 背景（使用 encodeURI 處理檔名中的空白字元）
+            document.body.style.backgroundImage = `url("${encodeURI(selectedBg)}")`;
+
+            // 同步更新右上角四個圓形縮圖按鈕的外觀與選中狀態
+            const buttons = document.querySelectorAll('#bg-selector .bg-swatch-btn');
+            buttons.forEach((btn, idx) => {
+                btn.style.backgroundImage = `url("${encodeURI(themeList[idx])}")`;
+                if (idx === currentBgIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function selectBackgroundTheme(index) {
+            currentBgIndex = index;
+            applyBackgroundTheme();
+        }
+
+        // 初始化背景並在視窗大小跨過手機/電腦斷點時自動切換對應圖檔
+        window.addEventListener('DOMContentLoaded', applyBackgroundTheme);
+        window.addEventListener('resize', applyBackgroundTheme);
+
+
         /* ==========================================================================
            1. 7 道題目數據定義 (quizQuestions)
            ========================================================================== */
@@ -402,7 +488,7 @@
                     { label: "B", school: "utilitarianism", text: "為了整體社會福祉或對抗外部強敵我會戴上戒指。比如說用來竊取政府剝削人民的機密，揭開社會黑幕，使人類社會產生更多福祉。" },
                     { label: "C", school: "virtue", text: "即使沒有人能發現，我仍會思考自己的行為會把我塑造成什麼樣的人。我的德性不依賴懲罰或他人的目光，而是在於我自己是否真正把我視為一個有德之人，並打從心底的想要實踐。" },
                     { label: "D", school: "deontology", text: "我不會戴上這枚戒指，就算結果是好的，手段不正當就是不行。" },
-                    { label: "E", school: "relativism", text: "我不會戴上戒指。在這個時代，報人被公認要「為民喉舌、光明磊落」，若憑隱形偷取資料、謀取名利，即使無人知曉，也是失了本分。" }
+                    { label: "E", school: "relativism", text: "我不會戴上這枚戒指。在這個時代，報人被公認要「為民喉舌、光明磊落」，若憑隱形偷取資料、謀取名利，即使無人知曉，也是失了本分。" }
                 ]
             },
             {
@@ -444,7 +530,7 @@
         ];
 
         /* ==========================================================================
-           2. 5 大學派結果定義 (直接對應您提供的 5 張圖片檔名)
+           2. 5 大學派結果定義
            ========================================================================== */
         const schoolResults = {
             relativism: {
@@ -497,14 +583,13 @@
         };
         let userResultKey = null;
         let radarChartInstance = null;
-        let answerHistory = []; // 記錄每一題選了哪個學派，供「回上一題」使用
+        let answerHistory = [];
 
         /* ==========================================================================
            4. 測驗控制與渲染邏輯
            ========================================================================== */
         
         function startQuiz() {
-            // 重置分數
             for (let s in schoolScores) schoolScores[s] = 0;
             currentQuestionIndex = 0;
             answerHistory = [];
@@ -519,33 +604,30 @@
             const q = quizQuestions[currentQuestionIndex];
             const total = quizQuestions.length;
 
-            // 更新頁頭進度
             document.getElementById('quiz-progress-text').innerText = `問題 ${String(q.id).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
             const percent = ((currentQuestionIndex + 1) / total) * 100;
             document.getElementById('quiz-progress-percent').innerText = `${percent.toFixed(1)}%`;
             document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
 
-            // 內文與高亮核心問題
             document.getElementById('question-context').innerText = q.context;
             document.getElementById('question-highlight').innerText = q.highlight;
 
-            // 生成 5 個選項
+            // 生成 5 個通透玻璃風格選項
             const container = document.getElementById('options-container');
             container.innerHTML = '';
 
             q.options.forEach((opt) => {
                 const btn = document.createElement('button');
-                btn.className = 'w-full p-4 bg-white/90 hover:bg-[#BFCCD4]/30 border border-[#BFCCD4] hover:border-[#6D7B86] rounded-xl text-left flex items-start gap-3.5 text-xs md:text-sm text-[#37434D] transition-all duration-200 shadow-sm group';
+                btn.className = 'w-full p-4 bg-white/55 hover:bg-white/85 border border-white/75 hover:border-black/30 rounded-xl text-left flex items-start gap-3.5 text-xs md:text-sm text-[#1F2428] transition-all duration-200 shadow-sm group backdrop-blur-sm';
                 btn.onclick = () => chooseOption(opt.school);
 
                 btn.innerHTML = `
-                    <span class="w-6 h-6 rounded-lg bg-[#9FB5C3]/40 border border-[#8A9DA8] text-[#37434D] font-bold flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover:bg-[#6D7B86] group-hover:text-white transition-colors font-mono">${opt.label}</span>
-                    <span class="leading-relaxed flex-grow text-[#37434D] group-hover:text-[#2C363E] font-medium">${opt.text}</span>
+                    <span class="w-6 h-6 rounded-lg bg-white/75 border border-black/15 text-[#1F2428] font-bold flex items-center justify-center text-xs shrink-0 mt-0.5 group-hover:bg-[#2C3136] group-hover:text-white group-hover:border-[#2C3136] transition-colors font-mono">${opt.label}</span>
+                    <span class="leading-relaxed flex-grow text-[#1F2428] group-hover:text-[#0F1214] font-medium">${opt.text}</span>
                 `;
                 container.appendChild(btn);
             });
 
-            // 第 1 題沒有上一題，隱藏「回上一題」按鈕
             document.getElementById('back-btn-container').classList.toggle('hidden', currentQuestionIndex === 0);
         }
 
@@ -563,7 +645,6 @@
             }
         }
 
-        // 回上一題：退回上一題並扣掉該題已計的分數
         function goBackQuestion() {
             if (currentQuestionIndex === 0 || answerHistory.length === 0) return;
             const lastSchool = answerHistory.pop();
@@ -576,7 +657,6 @@
             document.getElementById('screen-quiz').classList.add('hidden');
             document.getElementById('screen-result').classList.remove('hidden');
 
-            // 計算最高分數的學派
             let maxScore = -1;
             let winningSchool = 'virtue';
 
@@ -590,12 +670,10 @@
             userResultKey = winningSchool;
             const res = schoolResults[winningSchool];
 
-            // 直接展示您提供的完整原圖
             const imgEl = document.getElementById('result-image');
             imgEl.src = res.image;
         }
 
-        // 下載結果圖片功能
         function downloadResultImage() {
             if (!userResultKey || !schoolResults[userResultKey]) return;
             const res = schoolResults[userResultKey];
@@ -607,8 +685,6 @@
             document.body.removeChild(link);
         }
 
-      
-
         /* ==========================================================================
            6. 學派介紹頁與導覽
            ========================================================================== */
@@ -618,19 +694,19 @@
 
             // 移除舊的高亮標記
             document.querySelectorAll('#screen-intro [id^="intro-card-"]').forEach(card => {
-                card.classList.remove('border-[#6D7B86]', 'bg-[#BFCCD4]/30', 'shadow-[0_0_20px_rgba(109,123,134,0.15)]');
-                card.classList.add('border-[#BFCCD4]', 'bg-white/70');
+                card.classList.remove('border-black/40', 'bg-white/85', 'shadow-[0_0_24px_rgba(0,0,0,0.12)]');
+                card.classList.add('border-white/70', 'bg-white/55');
                 const badge = card.querySelector('.user-result-badge');
                 if (badge) badge.classList.add('hidden');
             });
 
-            // 為測驗結果學派加上高亮
+            // 為測驗結果學派加上中性微亮高亮
             if (userResultKey && schoolResults[userResultKey]) {
                 const targetCardId = schoolResults[userResultKey].cardId;
                 const targetCard = document.getElementById(targetCardId);
                 if (targetCard) {
-                    targetCard.classList.remove('border-[#BFCCD4]', 'bg-white/70');
-                    targetCard.classList.add('border-[#6D7B86]', 'bg-[#BFCCD4]/30', 'shadow-[0_0_20px_rgba(109,123,134,0.15)]');
+                    targetCard.classList.remove('border-white/70', 'bg-white/55');
+                    targetCard.classList.add('border-black/40', 'bg-white/85', 'shadow-[0_0_24px_rgba(0,0,0,0.12)]');
                     const badge = targetCard.querySelector('.user-result-badge');
                     if (badge) badge.classList.remove('hidden');
                     
