@@ -176,10 +176,12 @@
                 </div>
 
                 <!-- 前言引言 -->
-                <p class="text-sm md:text-base text-[#111315] leading-relaxed max-w-2xl mx-auto text-justify md:text-center px-2 font-semibold text-soft-glow">
-                    這是一個最繁華的時代，也是最迷離的時代。<br>歷史的浪潮於此掀起，強盛的國度隨著舊王駕崩陷入了渦流，信仰者、啟蒙家、革命人鼎立，你的選擇將錨定你的命運。<br>來吧，你欲追隨誰？在這盤賭局中該如何下注？
-                </p>
-
+              <div class="text-sm md:text-base text-[#111315] leading-relaxed max-w-2xl mx-auto text-center px-2 font-semibold text-soft-glow space-y-3">
+                <p>這是一個最繁華的時代，也是最迷離的時代。</p>
+                <p>歷史的浪潮於此掀起，強盛的國度隨著舊王駕崩陷入了渦流，信仰者、啟蒙家、革命人鼎立，你的選擇將錨定你的命運。</p>
+                <p>來吧，你欲追隨誰？在這盤賭局中該如何下注？</p>
+                </div>
+                
                 <!-- 提示 (清透無霧化玻璃框) -->
                 <div class="p-3.5 rounded-xl bg-white/20 border border-white/65 text-xs text-[#14171A] font-semibold max-w-md mx-auto flex items-center justify-center gap-2 shadow-sm text-soft-glow">
                     <i class="fa-solid fa-sparkles text-[#1F2428]"></i>
@@ -238,17 +240,21 @@
             <!-- ===================================================================
                  畫面 3：測驗結果頁 (Result Screen — 清澈全透明玻璃)
                  =================================================================== -->
-            <section id="screen-result" class="morandi-panel p-6 md:p-10 space-y-8 hidden transition-all duration-500">
+            <section id="screen-result" class="morandi-panel p-6 md:p-10 space-y-6 hidden transition-all duration-500">
                 <!-- 結果標頭提示 -->
-                <div class="text-center space-y-2">
-                    <h2 class="text-2xl md:text-3xl font-black morandi-title-text">你的哲學靈魂測驗結果</h2>
-                    <p class="text-xs md:text-sm text-[#2C3136] font-semibold text-soft-glow">長按圖片即可下載儲存結果圖卡</p>
+                <div class="text-center">
+                    <h2 class="text-xl md:text-2xl font-black morandi-title-text">你的見聞結果</h2>
                 </div>
 
                 <!-- 直接完整呈現您提供的結果圖片 -->
                 <div class="max-w-sm mx-auto shadow-2xl rounded-2xl overflow-hidden border-2 border-white/75 bg-[#1C2227] relative group">
                     <img id="result-image" src="" alt="哲學結果圖卡" class="w-full h-auto block rounded-2xl transition-transform duration-300 group-hover:scale-[1.01]" />
                 </div>
+
+                <!-- 圖片下方下載提示 -->
+                <p class="text-center text-xs md:text-sm text-[#2C3136] font-semibold text-soft-glow">
+                    長按上方圖片即可下載結果
+                </p>
 
                 <!-- 底部動作按鈕區 -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-2">
