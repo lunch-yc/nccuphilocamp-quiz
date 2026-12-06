@@ -94,6 +94,22 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         }
 
+        /* 圖片式開始測驗按鈕互動效果 */
+        .image-start-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.25s ease;
+        }
+        .image-start-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+        }
+        .image-start-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
         /* 次要清澈透明玻璃按鈕 */
         .secondary-btn {
             background: rgba(255, 255, 255, 0.24);
@@ -173,9 +189,9 @@
                  畫面 1：首頁 (Home View — 無底框設計)
                  =================================================================== -->
             <section id="screen-home" class="p-4 md:p-10 text-center space-y-8 transition-all duration-500">
-                <!-- 大標題圖片 (心理-06.png) -->
+                <!-- 大標題圖片 (隨背景主題自動切換對應顏色圖檔) -->
                 <div class="space-y-4 pt-2 flex flex-col items-center">
-                    <img src="image/心理-06.png" alt="Eureka旅人見聞錄" class="w-full max-w-md md:max-w-lg h-auto mx-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)] select-none" />
+                    <img id="home-main-title" src="image/%E5%BF%83%E7%90%86%20%5B%E5%B7%B2%E5%BE%A9%E5%8E%9F%5D-05.png" alt="Eureka旅人見聞錄" class="w-full max-w-md md:max-w-lg h-auto mx-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.65)] select-none transition-opacity duration-300" />
                     <p class="text-base md:text-xl text-[#14171A] font-serif tracking-widest font-bold text-soft-glow">
                         照見你的倫理原型
                     </p>
@@ -201,11 +217,10 @@
                     <span>請認真思考每個問題，並選出最符合你內心的回應。</span>
                 </div>
 
-                <!-- 開始按鈕 -->
-                <div class="pt-4">
-                    <button onclick="startQuiz()" class="steampunk-btn px-10 py-4 rounded-xl text-white font-bold tracking-widest text-base md:text-lg w-full sm:w-auto inline-flex items-center justify-center gap-3">
-                        <span>開始測驗</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                <!-- 開始測驗圖片按鈕 (按鈕.png) -->
+                <div class="pt-4 flex justify-center">
+                    <button type="button" onclick="startQuiz()" class="image-start-btn inline-flex items-center justify-center focus:outline-none" aria-label="開始測驗">
+                        <img src="image/%E6%8C%89%E9%88%95.png" alt="開始測驗" class="w-48 sm:w-56 md:w-64 h-auto object-contain select-none" />
                     </button>
                 </div>
             </section>
@@ -387,20 +402,26 @@
     <!-- JavaScript 邏輯引擎 -->
     <script>
         /* ==========================================================================
-           0. 背景主題切換引擎 (手機版 & 電腦版四色背景)
+           0. 背景主題與大標題顏色切換引擎 (手機版 & 電腦版四色背景 + 對應大標題圖檔)
            ========================================================================== */
         const backgroundThemes = {
             mobile: [
-                "image/心理_工作區域 1.jpg",
+                "image/心理 [已復原]-10.png",
                 "image/心理-02.jpg",
                 "image/心理-03.jpg",
                 "image/心理-04.jpg"
             ],
             desktop: [
-                "image/心理-07.jpg",
+                "image/心理 [已復原]_工作區域 1.png",
                 "image/心理-08.jpg",
                 "image/心理-09.png",
                 "image/心理-10.jpg"
+            ],
+            titleImages: [
+                "image/心理 [已復原]-05.png",
+                "image/心理 [已復原]-06.png",
+                "image/心理 [已復原]-07.png",
+                "image/心理 [已復原]-08.png"
             ]
         };
 
@@ -415,8 +436,14 @@
             const themeList = backgroundThemes[deviceKey];
             const selectedBg = themeList[currentBgIndex];
 
-            // 套用至 body 背景（使用 encodeURI 處理檔名中的空白字元）
+            // 套用至 body 背景（使用 encodeURI 處理檔名中的空白字元與中括號）
             document.body.style.backgroundImage = `url("${encodeURI(selectedBg)}")`;
+
+            // 同步切換首頁大標題顏色圖檔
+            const titleImgEl = document.getElementById('home-main-title');
+            if (titleImgEl && backgroundThemes.titleImages[currentBgIndex]) {
+                titleImgEl.src = encodeURI(backgroundThemes.titleImages[currentBgIndex]);
+            }
 
             // 同步更新右上角四個圓形縮圖按鈕的外觀與選中狀態
             const buttons = document.querySelectorAll('#bg-selector .bg-swatch-btn');
