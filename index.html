@@ -217,10 +217,13 @@
                     <span>請認真思考每個問題，並選出最符合你內心的回應。</span>
                 </div>
 
-                <!-- 開始測驗圖片按鈕 (按鈕.png) -->
+                <!-- 開始測驗圖片按鈕 (按鈕.png + 疊加「開始測驗」文字) -->
                 <div class="pt-4 flex justify-center">
-                    <button type="button" onclick="startQuiz()" class="image-start-btn inline-flex items-center justify-center focus:outline-none" aria-label="開始測驗">
-                        <img src="image/%E6%8C%89%E9%88%95.png" alt="開始測驗" class="w-48 sm:w-56 md:w-64 h-auto object-contain select-none" />
+                    <button type="button" onclick="startQuiz()" class="image-start-btn relative inline-flex items-center justify-center focus:outline-none" aria-label="開始測驗">
+                        <img src="image/%E6%8C%89%E9%88%95.png" alt="開始測驗按鈕底圖" class="w-48 sm:w-56 md:w-64 h-auto object-contain select-none" />
+                        <span class="absolute inset-0 flex items-center justify-center text-base sm:text-lg md:text-xl font-bold tracking-widest text-[#14171A] text-soft-glow pointer-events-none select-none">
+                            開始測驗
+                        </span>
                     </button>
                 </div>
             </section>
